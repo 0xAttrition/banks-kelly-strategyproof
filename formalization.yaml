@@ -130,7 +130,7 @@ review:
   reviewers:
     - "Claude Opus 5.5"
   notes: >-
-    Checked the written proof by hand, rebuilt the Lean proof, checked the definitions
+    Claude Opus 5.5 read through the written proof, rebuilt the Lean proof, checked the definitions
     and axioms, and searched all tournaments with up to 6 vertices for a
     counterexample.
 
