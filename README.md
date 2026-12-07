@@ -29,7 +29,7 @@ Number the candidates from the liar's best to worst. Let X be the Banks set when
 
 X and Y can share one candidate. The paper covers that case.
 
-The same proof works for a group of voters with identical preferences. We don't know whether it holds for groups whose members disagree.
+The same proof works for a group of voters with identical preferences. It fails for groups whose members disagree: see [banks-group-manipulation](https://github.com/0xAttrition/banks-group-manipulation).
 
 `Challenge.lean` has the definitions and two theorems, one for tournaments and one for voters. `Solution.lean` has the proofs.
 
