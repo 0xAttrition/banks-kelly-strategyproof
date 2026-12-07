@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+authors:
+  - alias: "0xAttrition"
+title: "The Banks Set Is Kelly-Strategyproof"
+version: 1.0.0
+date-released: 2026-12-07
+url: "https://github.com/0xAttrition/banks-kelly-strategyproof"

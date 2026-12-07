@@ -1,0 +1,150 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "The Banks Set Is Kelly-Strategyproof"
+  description: >-
+    A Lean 4 proof, without Mathlib, that the Banks set is Kelly-strategyproof: with
+    an odd number of voters and strict preferences, no voter can misreport and obtain
+    a Banks set they prefer under Kelly's extension. The question was left open by
+    Brandt, Brill, and Harrenstein (2016) and again by Brandt and Grundbacher (2026).
+  authors:
+    - "0xAttrition"
+  license: "MIT"
+  responsible_maintainers:
+    - "0xAttrition"
+
+classification:
+  arxiv: ["cs.GT", "econ.TH", "math.CO"]
+  msc2020: ["91B14", "05C20"]
+
+sources:
+  - title: "The Banks Set Is Kelly-Strategyproof"
+    authors:
+      - "0xAttrition"
+    type: "original-proof"
+    relationship: "other"
+    note: "Original proof and its Lean 4 formalization."
+  - title: "The Banks set and the bipartisan set may be disjoint"
+    authors:
+      - "Felix Brandt"
+      - "Florian Grundbacher"
+    id: "doi:10.1007/s00355-025-01608-8"
+    type: "article"
+    location: "Social Choice and Welfare, 66(2):349-355 (2026)"
+    relationship: "background"
+    note: "Lists as an open problem whether the Banks set satisfies Kelly-strategyproofness."
+  - title: "Tournament Solutions"
+    authors:
+      - "Felix Brandt"
+      - "Markus Brill"
+      - "Paul Harrenstein"
+    id: "doi:10.1017/CBO9781107446984.004"
+    type: "book-chapter"
+    location: "Handbook of Computational Social Choice, Chapter 3, Cambridge University Press (2016)"
+    relationship: "background"
+    note: "Table 3.2 says it is unknown whether the Banks set is Kelly-strategyproof."
+  - title: "Set-monotonicity implies Kelly-strategyproofness"
+    authors:
+      - "Felix Brandt"
+    id: "doi:10.1007/s00355-015-0881-8"
+    type: "article"
+    location: "Social Choice and Welfare, 45(4):793-804 (2015)"
+    relationship: "background"
+    note: "Shows that set-monotonicity implies Kelly-strategyproofness, also for groups. It is not a necessary condition."
+  - title: "Sophisticated voting outcomes and agenda control"
+    authors:
+      - "Jeffrey S. Banks"
+    id: "doi:10.1007/BF00649265"
+    type: "article"
+    location: "Social Choice and Welfare, 1(4):295-306 (1985)"
+    relationship: "background"
+    note: "Introduces the Banks set."
+  - title: "Strategy-Proofness and Social Choice Functions without Singlevaluedness"
+    authors:
+      - "Jerry S. Kelly"
+    id: "doi:10.2307/1911220"
+    type: "article"
+    location: "Econometrica, 45(2):439-446 (1977)"
+    relationship: "background"
+    note: "Introduces Kelly's preference extension and Kelly-strategyproofness."
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Proves the result for all finite tournaments, whenever the reversed arcs agree
+    with the voter's strict linear order, and for all profiles with an odd number of
+    strict linear orders. Groups of voters with different preferences, weak
+    preferences, and majority ties are not covered.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Quot.sound"
+    - "Classical.choice"
+  main_results:
+    - declaration: "BanksKelly.banks_kelly_strategyproof_tournament"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+        - "Classical.choice"
+      comparator_config: "comparator.json"
+    - declaration: "BanksKelly.banks_kelly_strategyproof_profiles"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+        - "Classical.choice"
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "gemini-4-neon"
+      framework: "Antigravity"
+      tool_setup: >-
+        Initial counterexample search via CaDiCaL195 CEGAR-SAT (proving n <= 9
+        unsatisfiable) and Numba simulated annealing, followed by discovery of the
+        general alternating-chain potential proof and pure Lean 4.36.0 formalization.
+      cost:
+        wall_time: "1 hour"
+        spend_usd: "subscription-based"
+        hardware: "Local desktop (Ryzen 9 7950X3D)"
+      prompting_notes: "Autonomous counterexample search, proof discovery, and Lean 4 formalization."
+  spend_usd: "subscription-based"
+
+fidelity:
+  divergences: >-
+    None known. Challenge.lean states both the tournament-level and odd-voter
+    profile-level theorems using standard textbook definitions of strict tournaments,
+    the Banks set, strict linear orders, pairwise majority, and strict Kelly dominance.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Claude Opus 5.5"
+  notes: >-
+    Checked the written proof by hand, rebuilt the Lean proof, checked the definitions
+    and axioms, and searched all tournaments with up to 6 vertices for a
+    counterexample.
+
+alignment:
+  namespace: "BanksKelly"
+  statements:
+    - source: "Open problem (Brandt, Brill & Harrenstein 2016; Brandt & Grundbacher 2025): Kelly-strategyproofness of the Banks set on strict tournaments"
+      lean: "BanksKelly.banks_kelly_strategyproof_tournament"
+      module: "Solution"
+      status: "proved"
+      note: "Proved for all finite n via strictly increasing binary potential on alternating Banks-extending chains."
+    - source: "Direct odd-voter preference-profile corollary"
+      lean: "BanksKelly.banks_kelly_strategyproof_profiles"
+      module: "Solution"
+      status: "proved"
+      note: "Direct corollary for any odd-size profile of strict linear orders and any single-voter misreport."
+
+acknowledgements: "Lean 4 team and the Social Choice tournament-solutions literature (Kelly, Banks, Brandt, Brill, Harrenstein, Grundbacher)."
