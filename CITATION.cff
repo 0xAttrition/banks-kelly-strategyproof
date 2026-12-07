@@ -4,5 +4,6 @@ authors:
   - alias: "0xAttrition"
 title: "The Banks Set Is Kelly-Strategyproof"
 version: 1.0.0
+doi: 10.5281/zenodo.24946981
 date-released: 2026-12-07
 url: "https://github.com/0xAttrition/banks-kelly-strategyproof"

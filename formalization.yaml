@@ -22,6 +22,7 @@ sources:
   - title: "The Banks Set Is Kelly-Strategyproof"
     authors:
       - "0xAttrition"
+    id: "doi:10.5281/zenodo.24946981"
     type: "original-proof"
     relationship: "other"
     note: "Original proof and its Lean 4 formalization."

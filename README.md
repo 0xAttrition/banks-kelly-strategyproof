@@ -1,5 +1,7 @@
 # The Banks set is Kelly-strategyproof
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24946981.svg)](https://doi.org/10.5281/zenodo.24946981)
+
 0xAttrition, 2026
 
 Lying about your vote never gets you a better Banks set.
@@ -50,3 +52,18 @@ The proof and the Lean code were found with AI (Gemini 4 Neon), and audited with
 - F. Brandt. Set-monotonicity implies Kelly-strategyproofness. Social Choice and Welfare 45 (2015), 793–804.
 - F. Brandt, M. Brill, P. Harrenstein. Tournament solutions. Handbook of Computational Social Choice, chapter 3. Cambridge University Press, 2016.
 - F. Brandt, F. Grundbacher. The Banks set and the bipartisan set may be disjoint. Social Choice and Welfare 66 (2026), 349–355.
+
+## Citation
+
+```bibtex
+@misc{0xAttrition2026banks,
+  author    = {0xAttrition},
+  title     = {The Banks Set Is Kelly-Strategyproof},
+  month     = dec,
+  year      = 2026,
+  publisher = {Zenodo},
+  version   = {1.0},
+  doi       = {10.5281/zenodo.24946981},
+  url       = {https://doi.org/10.5281/zenodo.24946981}
+}
+```
